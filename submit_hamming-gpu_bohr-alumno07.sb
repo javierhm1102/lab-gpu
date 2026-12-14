@@ -1,0 +1,18 @@
+#!/bin/bash
+
+#SBATCH --partition=hpc-bio-bohr-excl
+#SBATCH -D /home/alumno07/lab-gpu
+#SBATCH -J hamming-gpu
+#SBATCH -o hamming-gpu-%j.out
+#SBATCH -e hamming-gpu-%j.err
+#SBATCH --ntasks=1
+#SBATCH --time=01:00:00
+
+# Anaconda trae Python, CuPy y PyTorch; cuda/12.3 es lo que CuPy necesita para compilar en la GPU
+module load anaconda/2025.06 cuda/12.3
+
+# Convierto el notebook a .py y lo ejecuto con 1000 secuencias de 10000 bases
+jupyter nbconvert --to script hamming-gpu-alumno07.ipynb
+ipython hamming-gpu-alumno07.py 1000 10000
+
+module unload cuda/12.3 anaconda/2025.06
