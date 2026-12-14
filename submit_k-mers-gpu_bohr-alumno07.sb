@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --partition=hpc-bio-bohr-excl
+#SBATCH -D /home/alumno07/lab-gpu
+#SBATCH -J k-mers-gpu
+#SBATCH -o k-mers-gpu-%j.out
+#SBATCH -e k-mers-gpu-%j.err
+#SBATCH --ntasks=1
+#SBATCH --time=00:30:00
+
+module load anaconda/2025.06 cuda/12.3
+
+jupyter nbconvert --to script k-mers-gpu-alumno07.ipynb
+
+echo "===== Prueba 1: 3000 secuencias x 1000 bases ====="
+ipython k-mers-gpu-alumno07.py 3000 1000
+
+echo "===== Prueba 2: 300 secuencias x 10000 bases ====="
+ipython k-mers-gpu-alumno07.py 300 10000
+
+module unload cuda/12.3 anaconda/2025.06
